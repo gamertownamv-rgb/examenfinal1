@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Mirada Perú — Periodismo desde el Perú, para el Perú</title>
+  <meta name="description" content="Portal de noticias peruano: turismo, economía, deportes, tecnología, gastronomía, política y actualidad. Edición digital 2026." />
+  <meta name="author" content="Victor Santiago Javier Moncada" />
+
+  <!-- Tipografías: serif para titulares, sans para texto de apoyo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 (CDN oficial, sin jQuery) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Iconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Hoja de estilos propia -->
+  <link href="estilo.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ============ ENLACE DE SALTO (accesibilidad) ============ -->
+  <a href="#contenido" class="salto">Ir al contenido principal</a>
+
+  <!-- ================= CABECERA ================= -->
+  <header>
+    <!-- Barra superior: fecha, plaza y crédito del examen -->
+    <div class="barra-superior">
+      <div class="contenedor barra-superior__fila">
+        <p class="barra-superior__dato mb-0">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span id="fechaHoy">Cargando fecha…</span>
+          <span class="separador" aria-hidden="true">·</span>
+          <i class="bi bi-geo-alt" aria-hidden="true"></i> Lima, Perú
+        </p>
+        <p class="barra-superior__dato mb-0 d-none d-md-block">
+          Examen final · Diseño Web
+        </p>
+      </div>
+    </div>
+
+    <!-- Cabecera de marca -->
+    <div class="contenedor masthead">
+      <p class="masthead__edicion">Edición digital · Año 2026</p>
+      <h1 class="masthead__logo">
+        <a href="#contenido" class="masthead__enlace" data-categoria="portada">
+          Mirada <span>Perú</span>
+        </a>
+      </h1>
+      <p class="masthead__lema">Periodismo desde el Perú, para el Perú</p>
+    </div>
+
+    <!-- Navegación principal -->
+    <nav class="navbar navbar-expand-lg navbar-claro" aria-label="Navegación principal">
+      <div class="contenedor">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de secciones">
+          <i class="bi bi-list" aria-hidden="true"></i>
+          <span class="navbar-toggler__texto">Secciones</span>
+        </button>
+
+        <!-- Botón de búsqueda: despliega el campo sin recargar -->
+        <button class="btn-buscar" type="button" data-bs-toggle="collapse" data-bs-target="#buscador"
+                aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Buscar</span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link activo" href="#contenido" data-categoria="portada">Portada</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="turismo">Turismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="economia">Economía</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="deportes">Deportes</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="tecnologia">Tecnología</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="gastronomia">Gastronomía</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="politica">Política</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contenido" data-categoria="actualidad">Actualidad</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Campo de búsqueda desplegable -->
+    <div class="collapse" id="buscador">
+      <div class="contenedor buscador">
+        <form class="buscador__form" id="formBusqueda" role="search">
+          <label for="campoBusqueda" class="visually-hidden">Buscar noticias por palabra clave</label>
+          <i class="bi bi-search buscador__icono" aria-hidden="true"></i>
+          <input type="search" class="buscador__input" id="campoBusqueda"
+                 placeholder="Busca por título o resumen: Machu Picchu, PBI, Mistura…" />
+          <button type="submit" class="btn btn-rojo">Buscar</button>
+          <button type="button" class="btn btn-limpiar" id="btnLimpiarBusqueda" hidden>Limpiar</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CARRUSEL DESTACADO ================= -->
+  <section class="contenedor bloque-carrusel" aria-label="Noticias destacadas">
+    <div id="carruselPortada" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+
+      <!-- Indicadores -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselPortada" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Nota destacada 1"></button>
+        <button type="button" data-bs-target="#carruselPortada" data-bs-slide-to="1"
+                aria-label="Nota destacada 2"></button>
+        <button type="button" data-bs-target="#carruselPortada" data-bs-slide-to="2"
+                aria-label="Nota destacada 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Diapositiva 1 -->
+        <div class="carousel-item active">
+          <img src="https://cdn.mos.cms.futurecdn.net/WFJBpzs4J5x3uvbeKdnm3i-1200-80.jpg"
+               alt="Vista panorámica de las terrazas y ruinas de Machu Picchu entre montañas andinas"
+               class="d-block w-100" />
+          <div class="carousel-caption">
+            <span class="etiqueta etiqueta--clara">Turismo</span>
+            <h2 class="slide__titulo">Machu Picchu se encamina a cerrar 2026 con 1.3 millones de visitantes</h2>
+            <p class="slide__resumen d-none d-md-block">
+              La ciudadela recupera niveles previos a la pandemia mientras la DDC Cusco ajusta aforos y horarios.
+            </p>
+            <button class="btn btn-claro" data-id="2">Leer nota completa</button>
+          </div>
+        </div>
+
+        <!-- Diapositiva 2 -->
+        <div class="carousel-item">
+          <img src="https://ohlalima.com/wp-content/uploads/2026/02/AdobeStock_671171644_Editorial_Use_Only-1-edited-scaled.jpeg"
+               alt="Edificios de oficinas y torres del distrito financiero de San Isidro, en Lima"
+               class="d-block w-100" />
+          <div class="carousel-caption">
+            <span class="etiqueta etiqueta--clara">Economía</span>
+            <h2 class="slide__titulo">El PBI creció 3.1% en el tercer trimestre y el MEF sostiene su proyección anual</h2>
+            <p class="slide__resumen d-none d-md-block">
+              El INEI reportó el avance del consumo privado y de la inversión, con un sesgo concentrado en servicios.
+            </p>
+            <button class="btn btn-claro" data-id="1">Leer nota completa</button>
+          </div>
+        </div>
+
+        <!-- Diapositiva 3 -->
+        <div class="carousel-item">
+          <img src="https://cloudfront-us-east-1.images.arcpublishing.com/infobae/5NFTXD3EVRHLFD2OWJJCOVBAZA.jpg"
+               alt="Tribunas llenas de hinchas en un estadio de fútbol peruano"
+               class="d-block w-100" />
+          <div class="carousel-caption">
+            <span class="etiqueta etiqueta--clara">Deportes</span>
+            <h2 class="slide__titulo">Sport Huancayo recibe a Universitario en un duelo que puede mover la tabla</h2>
+            <p class="slide__resumen d-none d-md-block">
+              El cuadro local apela a los 3,200 metros de altura; la visita reserva titulares para la fecha doble.
+            </p>
+            <button class="btn btn-claro" data-id="3">Leer nota completa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carruselPortada" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carruselPortada" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= CUERPO PRINCIPAL ================= -->
+  <main class="contenedor" id="contenido">
+    <div class="row g-4 contenido">
+
+      <!-- Columna de noticias -->
+      <div class="col-lg-8">
+        <div class="seccion-cabecera">
+          <h2 class="seccion-titulo" id="tituloSeccion">Última hora</h2>
+          <p class="seccion-contador" id="contadorNotas" aria-live="polite"></p>
+        </div>
+
+        <!-- Aquí se inyectan las tarjetas con JavaScript -->
+        <div class="row g-4" id="grillaNoticias"></div>
+
+        <!-- Estado vacío: cuando la búsqueda o el filtro no arrojan resultados -->
+        <div class="estado-vacio" id="estadoVacio" hidden>
+          <i class="bi bi-newspaper" aria-hidden="true"></i>
+          <h3>No encontramos notas con ese criterio</h3>
+          <p>Prueba con otra palabra clave o vuelve a la portada para ver todas las secciones.</p>
+          <button class="btn btn-rojo" id="btnVolverPortada">Ver todas las noticias</button>
+        </div>
+      </div>
+
+      <!-- Barra lateral -->
+      <aside class="col-lg-4">
+
+        <!-- Categorías: filtran el contenido sin recargar la página -->
+        <section class="caja" aria-labelledby="tituloCategorias">
+          <h2 class="caja__titulo" id="tituloCategorias">Secciones</h2>
+          <ul class="lista-categorias" id="listaCategorias">
+            <li><button class="cat" data-categoria="portada"><span>Portada</span><span class="cat__num" data-num="portada"></span></button></li>
+            <li><button class="cat" data-categoria="turismo"><span>Turismo</span><span class="cat__num" data-num="turismo"></span></button></li>
+            <li><button class="cat" data-categoria="economia"><span>Economía</span><span class="cat__num" data-num="economia"></span></button></li>
+            <li><button class="cat" data-categoria="deportes"><span>Deportes</span><span class="cat__num" data-num="deportes"></span></button></li>
+            <li><button class="cat" data-categoria="tecnologia"><span>Tecnología</span><span class="cat__num" data-num="tecnologia"></span></button></li>
+            <li><button class="cat" data-categoria="gastronomia"><span>Gastronomía</span><span class="cat__num" data-num="gastronomia"></span></button></li>
+            <li><button class="cat" data-categoria="politica"><span>Política</span><span class="cat__num" data-num="politica"></span></button></li>
+            <li><button class="cat" data-categoria="actualidad"><span>Actualidad</span><span class="cat__num" data-num="actualidad"></span></button></li>
+          </ul>
+        </section>
+
+        <!-- Lo más leído -->
+        <section class="caja" aria-labelledby="tituloLeidas">
+          <h2 class="caja__titulo" id="tituloLeidas">Lo más leído</h2>
+          <ol class="lista-leidas" id="listaLeidas"></ol>
+        </section>
+
+        <!-- Newsletter / síguenos -->
+        <section class="caja caja--roja" aria-labelledby="tituloSigue">
+          <h2 class="caja__titulo caja__titulo--claro" id="tituloSigue">Síguenos</h2>
+          <p class="caja__texto">Recibe el resumen de la mañana en tu correo, de lunes a viernes.</p>
+          <form class="newsletter" id="formNewsletter">
+            <label for="correoNewsletter" class="visually-hidden">Correo electrónico</label>
+            <input type="email" id="correoNewsletter" class="form-control" placeholder="tucorreo@ejemplo.pe" required />
+            <button type="submit" class="btn btn-claro w-100">Suscribirme</button>
+          </form>
+          <p class="newsletter__aviso" id="avisoNewsletter" aria-live="polite"></p>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <p class="pie__logo">Mirada <span>Perú</span></p>
+          <p class="pie__texto">
+            Diario digital de cobertura nacional. Turismo, economía, deportes, tecnología, gastronomía,
+            política y actualidad desde las 25 regiones del país.
+          </p>
+          <p class="pie__texto">
+            Av. Arequipa 1250, Santa Beatriz, Lima · Perú
+          </p>
+        </div>
+
+        <div class="col-md-3">
+          <h2 class="pie__titulo">Contacto</h2>
+          <ul class="pie__lista">
+            <li>
+              <a href="mailto:redaccion@miradaperu.pe">
+                <i class="bi bi-envelope" aria-hidden="true"></i> redaccion@miradaperu.pe
+              </a>
+            </li>
+            <li>
+              <a href="mailto:publicidad@miradaperu.pe">
+                <i class="bi bi-megaphone" aria-hidden="true"></i> publicidad@miradaperu.pe
+              </a>
+            </li>
+            <li>
+              <a href="tel:+5116402026">
+                <i class="bi bi-telephone" aria-hidden="true"></i> (01) 640 2026
+              </a>
+            </li>
+            <li>
+              <a href="tel:+51987654321">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> +51 987 654 321
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h2 class="pie__titulo">Redes sociales</h2>
+          <ul class="pie__redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Mirada Perú"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Mirada Perú"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X de Mirada Perú"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube de Mirada Perú"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Mirada Perú"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+          </ul>
+          <button class="btn btn-volver" id="btnArriba">
+            <i class="bi bi-arrow-up" aria-hidden="true"></i> Volver arriba
+          </button>
+        </div>
+      </div>
+
+      <!-- Créditos académicos -->
+      <div class="pie__creditos">
+        <p class="mb-1">
+          <strong>Trabajo final del curso de Diseño Web</strong> · Alumno: Victor Santiago Javier Moncada ·
+          Profesor: Jhonny Brown
+        </p>
+        <p class="mb-0">© 2026 Mirada Perú. Contenido con fines académicos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE NOTA COMPLETA ================= -->
+  <div class="modal fade" id="modalNoticia" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="etiqueta" id="modalCategoria"></span>
+            <h2 class="modal-title" id="modalTitulo"></h2>
+            <p class="modal-meta" id="modalMeta"></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImagen" class="img-fluid modal-img" alt="" />
+          <div id="modalCuerpo"></div>
+        </div>
+        <div class="modal-footer">
+          <p class="modal-footer__texto mb-0">Redacción Mirada Perú</p>
+          <button type="button" class="btn btn-rojo" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle con Popper (necesario para carrusel, collapse y modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica propia -->
+  <script src="scripts.js"></script>
+</body>
+</html>
